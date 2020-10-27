@@ -2,8 +2,32 @@
 
 ## Overview
 
+Article Hosting infrastructure is based on next factors :
+* Cloud-native architecture 
+* Infrastructure-as-Code approach
+* Infrastructure CI/CD pipelines
+* Possibility to scale up/down application easily
 
 ## Requirements
+
+As was mentioned in Overview section, application has been developed using cloud-native architecture with AWS as cloud service provider.
+
+Next AWS services are required to run application in production:
+* AWS EKS - K8S cluster to run application on
+* AWS DocumentDB - application database
+* AWS S3 - file storage
+* AWS SQS - notifications queue
+* AWS SES - email notifications
+* AWS Route53 and ACM - DNS and SSL management
+* AWS CloudWatch - logging and monitoring
+
+Next images were used in development environment as replacement of AWS services  
+* [minio](https://hub.docker.com/r/minio/minio) - AWS S3 
+* [alpine-sqs](https://hub.docker.com/r/roribio16/alpine-sqs/) - AWS SQS
+* [aws-ses-local](https://hub.docker.com/r/jdelibas/aws-ses-local) - AWS SES
+* [alpine-mongo:3.6.5-0](https://hub.docker.com/r/mvertes/alpine-mongo) - AWS DocumentDB
+
+Please refer to [this page](https://github.com/hivereview/article-hosting/wiki/Running-service-locally) in order to run Article Hosting application locally.
 
 
 ## Tools
